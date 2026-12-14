@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.taste-skill/
+.shots/
+
+# local secrets
+.env
+.env.*
+!.env.example
+.vercel
+
+# original, unredacted photos (the site uses public/backstage/)
+photos/

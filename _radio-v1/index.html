@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ansh Tandon · Software Engineer (AI)</title>
+<meta name="description" content="Ansh Tandon builds voice agents, agentic LangGraph workflows and hybrid RAG in production. Software Engineer (AI) at ValueLabs, M.Tech at IIIT Dharwad.">
+<meta property="og:title" content="Ansh Tandon · Software Engineer (AI)">
+<meta property="og:description" content="Tune the dial: work, projects, writing and a request line.">
+<meta property="og:image" content="assets/vacuum-tube-radio-receiver-philips-680a-img.jpg">
+<meta name="theme-color" content="#1a2039">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__tunerOK)document.documentElement.classList.add('safe')},2500)</script>
+</head>
+<body>
+
+<a class="skip" href="#work">Skip to the work</a>
+
+<header class="bar">
+  <a class="wordmark" href="#hello">Ansh Tandon</a>
+  <nav aria-label="Stations">
+    <a href="#work">Work</a>
+    <a href="#projects">Projects</a>
+    <a href="#writing">Writing</a>
+    <a href="#about">About</a>
+  </nav>
+  <a class="btn btn-solid bar-action" href="assets/Ansh_Tandon_Resume.pdf" download>Résumé</a>
+</header>
+
+<main>
+
+<!-- ============ 88.5 · HELLO: the faceplate ============ -->
+<section id="hello" class="hero" data-freq="88.5" data-station="Hello"
+  data-teaser="You found the first station. Ansh means “a part”, and each station is one of them.">
+  <div class="faceplate">
+    <div class="face-top">
+      <div class="face-intro">
+        <h1 class="display reveal">Ansh Tandon</h1>
+        <p class="lead reveal">Software engineer (AI). I build software that listens and answers: voice agents, agentic workflows and RAG, running in production.</p>
+      </div>
+      <figure class="plate plate-hero reveal">
+        <div class="plate-frame"><img src="assets/vacuum-tube-radio-receiver-philips-680a-img.jpg" width="1920" height="1371" alt="A brown bakelite valve radio with a woven speaker cloth and a glass dial listing European stations"></div>
+        <figcaption>Philips 680A valve receiver. Photo: Alex P. Kok, CC BY-SA 4.0.</figcaption>
+      </figure>
+    </div>
+
+    <div class="face-bottom">
+      <div class="readout" aria-live="polite">
+        <p class="readout-freq"><span data-readout-freq>88.5</span> FM</p>
+        <div class="readout-text">
+          <p class="readout-name" data-readout-name>Hello</p>
+          <p class="readout-teaser" data-readout-teaser>You found the first station. Ansh means “a part”, and each station is one of them.</p>
+        </div>
+      </div>
+      <div class="controls">
+        <a class="btn btn-solid" href="#work" data-tune-in>Tune to Work</a>
+        <button class="btn btn-quiet" type="button" data-sound aria-pressed="false">Sound off</button>
+        <div class="knob" data-knob role="presentation" aria-hidden="true">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><rect x="47" y="8" width="6" height="22"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="dial" id="heroDial">
+      <div class="dial-window" role="slider" tabindex="0" aria-label="Tuning dial" aria-valuemin="87.5" aria-valuemax="108" aria-valuenow="88.5" aria-valuetext="88.5 FM, Hello">
+        <svg class="dial-ticks" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 100"></svg>
+        <div class="dial-labels" aria-hidden="true"></div>
+        <canvas class="dial-static" aria-hidden="true"></canvas>
+        <div class="dial-needle" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="hint">Drag the dial to tune. Between stations there's only static.</p>
+  </div>
+</section>
+
+<!-- ============ 92.3 · WORK ============ -->
+<section id="work" class="station work" data-freq="92.3" data-station="Work"
+  data-teaser="Software Engineer (AI) at ValueLabs. Voice agents, agentic workflows, hybrid RAG.">
+  <div class="station-head">
+    <div>
+      <h2 class="head reveal">Work</h2>
+      <p class="ident reveal">92.3 FM. Two years of putting language models in front of real users at ValueLabs, IBM and HyperVerge.</p>
+    </div>
+    <figure class="plate plate-small reveal">
+      <div class="plate-frame"><img src="assets/vintage-heathkit-radio-receiver-model-ek-2.jpg" width="1920" height="1361" loading="lazy" decoding="async" alt="A cream and teal Heathkit EK-2 kit radio with a tuning knob and a black dial window"></div>
+      <figcaption>Heathkit EK-2, a radio you built yourself. Photo: Joe Haupt, CC BY-SA 2.0.</figcaption>
+    </figure>
+  </div>
+
+  <div class="log">
+    <div class="log-list">
+      <div class="log-group">
+        <h3 class="log-company">ValueLabs <span>Hyderabad · Dec 2024 to now</span></h3>
+        <p class="log-role">Software Engineer (AI) since June 2025, after six months as an SDE intern.</p>
+
+        <article class="track">
+          <button class="track-row" type="button" aria-expanded="false"><span class="track-name">Real-time voice agent</span><span class="track-metric">580 ms</span></button>
+          <div class="track-detail">
+            <p class="big-figure">580 ms</p>
+            <p class="figure-label">p95 response over WebRTC, 620 ms over Twilio phone lines</p>
+            <p>A full-duplex speech-to-speech agent on Django Channels. It takes Twilio Media Streams (8 kHz μ-law) and WebRTC, hears you with Deepgram streaming STT, lets you interrupt mid-sentence through Silero VAD barge-in, and answers with OpenAI TTS or ElevenLabs.</p>
+            <p>60% cheaper than before at about $0.12 a minute, 42% of tier-one calls handled without a human, 30+ concurrent sessions.</p>
+            <p class="stack">Django Channels · aiortc · PyAV/FFmpeg · Deepgram · Silero VAD · Redis · Celery</p>
+          </div>
+        </article>
+
+        <article class="track">
+          <button class="track-row" type="button" aria-expanded="false"><span class="track-name">Agentic sales workflows</span><span class="track-metric">19 nodes</span></button>
+          <div class="track-detail">
+            <p class="big-figure">14 tools</p>
+            <p class="figure-label">called per turn, across up to 8 rounds, streamed live over SSE</p>
+            <p>For AiDE Sales: a tool-calling sales assistant with parallel reads and confirm-before-write action cards, a 19-node LangGraph entity-research pipeline running 11 Tavily searches in parallel into 12-section PDF reports, and a 22-node stateful research agent on a PostgreSQL checkpointer.</p>
+            <p class="stack">LangGraph · FastAPI SSE · Tavily · Redis pub/sub · PostgreSQL</p>
+          </div>
+        </article>
+
+        <article class="track">
+          <button class="track-row" type="button" aria-expanded="false"><span class="track-name">Hybrid RAG and the AI Deal Coach</span><span class="track-metric">87.5%</span></button>
+          <div class="track-detail">
+            <p class="big-figure">33% → 87.5%</p>
+            <p class="figure-label">agreement with human deal reviews, with 98.4% of claims grounded</p>
+            <p>Hybrid RAG on pgvector: 1536-dimension HNSW cosine search fused with full-text by reciprocal rank, a keyword fallback after 6 seconds, and turn-tainting controls against prompt injection. On top of it, a four-tier, permission-scoped deal coach that learned from 5,027 lost and 6,204 won deals.</p>
+            <p>The coach API went from 3.4 to 15 requests a second.</p>
+            <p class="stack">PostgreSQL 16 · pgvector · pg_trgm · evidence-hash caching</p>
+          </div>
+        </article>
+
+        <article class="track">
+          <button class="track-row" type="button" aria-expanded="false"><span class="track-name">CRM migration</span><span class="track-metric">5.03M rows</span></button>
+          <div class="track-detail">
+            <p class="big-figure">~5 min</p>
+            <p class="figure-label">to move 5.03 million rows from Salesforce, 1.02M contacts among them</p>
+            <p>An incremental dlt pipeline across 31 objects with raw, silver and serving layers and index guards after every sync. Cutover ran on three reversible switches (legacy, shadow, live), so nothing was ever a one-way door. Plus Microsoft Graph with on-behalf-of auth, HubSpot, S3 and Redmine.</p>
+            <p class="stack">dlt · PostgreSQL · Microsoft Graph · HubSpot · S3</p>
+          </div>
+        </article>
+
+        <article class="track">
+          <button class="track-row" type="button" aria-expanded="false"><span class="track-name">Multi-provider LLM gateway</span><span class="track-metric">65 ms</span></button>
+          <div class="track-detail">
+            <p class="big-figure">9.5 s → 65 ms</p>
+            <p class="figure-label">worst-case global search over a million contacts</p>
+            <p>One gateway for OpenAI, Anthropic and Gemini with circuit breakers (three failures, thirty seconds out), failover, Prometheus telemetry and per-user Redis rate limits across seven ECS Fargate services. Prompt-cache shaping took cached tokens from 0 to 14,619 of 14,708.</p>
+            <p>About 3,900 tests and golden-set evals; 47 of 47 scenarios and 280 of 280 load-test turns passed with zero errors.</p>
+            <p class="stack">AWS ECS Fargate · RDS · ElastiCache · Prometheus · GitLab CI</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="log-group">
+        <h3 class="log-company">IBM <span>Bangalore · Jun to Aug 2024</span></h3>
+        <p class="log-role">Technical Specialist.</p>
+        <article class="track">
+          <button class="track-row" type="button" aria-expanded="false"><span class="track-name">Auditable Q&amp;A over 400+ SOPs</span><span class="track-metric">−65%</span></button>
+          <div class="track-detail">
+            <p class="big-figure">−65%</p>
+            <p class="figure-label">p95 latency on repeat questions, and 45% less time spent looking things up by hand</p>
+            <p>Eight weeks with an enterprise client: a question-answering microservice over 400+ internal SOPs on IBM Cloud, built on watsonx.ai foundation models and LangChain, with structured JSON answers and guards that insist on citing a source. Containerised, cached in Redis, isolated in a VPC, and signed off in UAT by all four client stakeholders.</p>
+            <p class="stack">Python · watsonx.ai · LangChain · Redis · Docker</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="log-group">
+        <h3 class="log-company">HyperVerge <span>Remote · Feb to Jul 2024</span></h3>
+        <p class="log-role">Machine Learning Intern.</p>
+        <article class="track">
+          <button class="track-row" type="button" aria-expanded="false"><span class="track-name">Lip-sync liveness against deepfakes</span><span class="track-metric">0.94 AUC</span></button>
+          <div class="track-detail">
+            <p class="big-figure">91.4%</p>
+            <p class="figure-label">accuracy, 0.94 ROC-AUC and 6.8% EER at about 320 ms per check</p>
+            <p>Liveness by lip-reading: you say a six-digit OTP, and the model checks that your mouth moved the way those digits sound. Dlib landmarks and OpenCV crop the mouth, AV-HuBERT aligns it with the expected phonemes through a contrastive cosine-margin loss.</p>
+            <p>Tested against four deepfake systems (Roop, FaceDancer, Wav2Lip with GAN and ESRGAN) on 105 videos, then shipped on ONNX Runtime.</p>
+            <p class="stack">PyTorch · fairseq · AV-HuBERT · OpenCV · dlib · ONNX Runtime</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <aside class="log-preview" aria-hidden="true">
+      <div class="preview-sheet" data-preview></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 95.1 · PROJECTS ============ -->
+<section id="projects" class="station projects" data-freq="95.1" data-station="Projects"
+  data-teaser="A thesis on what Indian languages cost an LLM, and a knowledge graph of the open-source supply chain.">
+  <div class="station-head">
+    <div>
+      <h2 class="head reveal">Projects</h2>
+      <p class="ident reveal">95.1 FM. What I build after hours, and the thesis I'm writing at IIIT Dharwad.</p>
+    </div>
+    <figure class="plate plate-wide reveal">
+      <div class="plate-frame"><img src="assets/vintage-atwater-kent-breadboard-radio-circa-1920s.jpg" width="1308" height="629" loading="lazy" decoding="async" alt="A 1920s Atwater Kent receiver: valves, coils and tuning dials screwed to a long wooden board"></div>
+      <figcaption>Atwater Kent breadboard receiver, 1920s. Every prototype starts on a board. Photo: Joe Haupt, CC BY-SA 2.0.</figcaption>
+    </figure>
+  </div>
+
+  <article class="project">
+    <div class="project-id">
+      <h3 class="project-name reveal">Polyglot-Harness</h3>
+      <p class="project-line reveal">An LLM inference harness that knows what Hindi and Gujarati cost. My M.Tech thesis since 2026, built as an open-source Python library. The <a class="text-link" href="https://github.com/ansh-tandon" rel="noopener">source is on GitHub</a>.</p>
+    </div>
+    <div class="project-body">
+      <div class="figures reveal">
+        <p><strong>2–4×</strong> more tokens for Devanagari, Gujarati and code-mixed text than English</p>
+        <p><strong>&lt;18 ms</strong> to match a Romanised query with its Devanagari twin in the cache</p>
+      </div>
+      <ul class="points reveal">
+        <li>Profiles how tokenisers inflate Indian-language input, and shows where routing to a small model silently gets facts wrong.</li>
+        <li>A transliteration-aware semantic cache and a cost-aware router, with a graph layer that keeps negations and names intact while prompts are compressed.</li>
+        <li>QLoRA fine-tuning of Qwen-2.5-7B and Llama-3.1-8B (4-bit NF4), served on vLLM with PagedAttention and prefix caching for faster first tokens.</li>
+        <li>A streaming FastAPI gateway with shadow routing and fault-injection tests, OpenTelemetry traces into Grafana and Phoenix, and an LLM-as-judge harness that draws cost-versus-faithfulness Pareto fronts from DuckDB.</li><!-- taste-skill-ignore: "shadow routing" is the real technical term -->
+
+      </ul>
+      <p class="stack reveal">Python 3.13 · vLLM · PEFT/TRL · FastAPI · DuckDB · OpenTelemetry · React · TypeScript</p>
+    </div>
+  </article>
+
+  <article class="project">
+    <div class="project-id">
+      <h3 class="project-name reveal">DepGraph</h3>
+      <p class="project-line reveal">A knowledge graph of the open-source supply chain, and a model of what gets exploited. A personal project from 2026, with the <a class="text-link" href="https://github.com/ansh-tandon" rel="noopener">source on GitHub</a>.</p>
+    </div>
+    <div class="project-body">
+      <div class="figures reveal">
+        <p><strong>0.58 → 0.82</strong> PR-AUC, with minority recall up from 46% to 76%</p>
+        <p><strong>−31%</strong> false-positive alerts, served under 40 ms at p95</p>
+      </div>
+      <ul class="points reveal">
+        <li>Idempotent Airflow DAGs pull manifests, version pins and transitive trees from OSV.dev and deps.dev into PostgreSQL.</li>
+        <li>Packages, versions, maintainers and CVEs in Neo4j; PageRank for blast radius, betweenness for the bridges, Louvain for communities.</li>
+        <li>XGBoost, LightGBM and friends predict exploitability with SMOTE inside stratified five-fold CV, tuned by Optuna and explained with SHAP.</li>
+        <li>MLflow for models and Evidently drift checks wired into Airflow.</li>
+      </ul>
+      <p class="stack reveal">Airflow · Neo4j GDS · XGBoost · SHAP · MLflow · Evidently · FastAPI</p>
+    </div>
+  </article>
+</section>
+
+<!-- ============ 99.0 · WRITING ============ -->
+<section id="writing" class="station writing" data-freq="99.0" data-station="Writing"
+  data-teaser="Two published papers, and essays on Medium.">
+  <div class="writing-grid">
+    <div class="writing-col">
+      <h2 class="giant reveal">Writing</h2>
+      <p class="ident reveal">99.0 FM. Papers I've published, and what I write on Medium.</p>
+      <div class="bars">
+        <details class="bar-item" open>
+          <summary><span>LionSense: wildlife monitoring with deep learning</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="bar-panel">
+            <p>Computer vision and deep learning for watching wildlife at scale. Published in Springer Proceedings, AEOTIT, SVNIT Surat.</p>
+            <p class="panel-meta">Springer · peer-reviewed</p>
+          </div>
+        </details>
+        <details class="bar-item">
+          <summary><span>Illuminating the black box: explainable AI</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="bar-panel">
+            <p>A survey of how XAI methods open up a model's reasoning, and where they fall short. Published in the International Journal of Advance Computational Engineering and Networking.</p>
+            <p class="panel-meta">IJACEN · journal article</p>
+          </div>
+        </details>
+        <details class="bar-item">
+          <summary><span>Essays on Medium</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="bar-panel">
+            <!-- TODO: add Medium articles here once the profile link is shared -->
+            <p>Notes from building agents, RAG and voice systems in production.</p>
+            <p class="panel-meta"><a class="text-link" href="#" data-medium>Read on Medium</a></p>
+          </div>
+        </details>
+      </div>
+    </div>
+    <figure class="plate plate-tall reveal">
+      <div class="plate-frame"><img src="assets/vintage-advertising-for-the-de-forest-d.jpg" width="1920" height="4919" loading="lazy" decoding="async" alt="A 1924 newspaper drawing of a woman at a window turning the dial of a De Forest radio"></div>
+      <figcaption>De Forest D-10 advertisement, Cincinnati Enquirer, April 1924. Scan: Joe Haupt, CC BY-SA 2.0.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 103.5 · ABOUT ============ -->
+<section id="about" class="station about" data-freq="103.5" data-station="About"
+  data-teaser="A letter, a logbook, and where I studied.">
+  <h2 class="visually-hidden">About</h2>
+  <div class="about-grid">
+    <div class="letter-wrap">
+      <article class="letter reveal">
+        <div class="avatar" aria-hidden="true">AT</div>
+        <p>Hi, I'm Ansh. In Hindi the word means “a part”, which is why this page is a dial: every station is one part of me.</p>
+        <p>I grew up in Gujarat, studied AI and ML at SRM in Chennai on a merit scholarship, finished with a 9.51, and now write software in Hyderabad. In 2026 I started an M.Tech in Data Science and AI at IIIT Dharwad.</p>
+        <p>Most of what I build talks. A voice agent that picks up a phone call and answers in about 600 milliseconds. A sales assistant that streams its thinking as it works. A deal coach that has to show its evidence before anyone trusts it.</p>
+        <p>I like the unglamorous parts as much as the demo: circuit breakers, cutovers you can reverse, 3,900 tests, a search that went from 9.5 seconds to 65 milliseconds.</p>
+        <p>If you're building something that has to listen and answer, I'd like to hear about it.</p>
+        <p class="sign">Ansh Tandon</p>
+        <p class="sign-role">Software Engineer (AI), ValueLabs</p>
+      </article>
+      <div class="tear reveal">
+        <a class="tear-mail" href="mailto:anshtandon1503@gmail.com">anshtandon1503@gmail.com</a>
+        <button class="btn btn-ink" type="button" data-copy="anshtandon1503@gmail.com">Copy email</button>
+      </div>
+    </div>
+
+    <div class="logbook">
+      <h3 class="logbook-head reveal">Logbook</h3>
+      <dl class="reveal">
+        <dt>IIIT Dharwad</dt>
+        <dd>M.Tech, Data Science and AI · 2026 to 2028</dd>
+        <dt>SRM Institute of Science and Technology, Chennai</dt>
+        <dd>B.Tech, CSE (AI and ML) · 2021 to 2025 · CGPA 9.51 · merit scholar</dd>
+        <dt>Employee of the Month, twice</dt>
+        <dd>ValueLabs, 2025 and 2026</dd>
+        <dt>Smart India Hackathon 2023</dt>
+        <dd>National finalist, top 24 teams, for a deployed predictive AI platform</dd>
+        <dt>Smart Campus Hackathon 2023</dt>
+        <dd>Semi-finalist, top 7, real-time multi-person detection and attendance</dd>
+        <dt>NASSCOM Great Academic Challenge 2023</dt>
+        <dd>Models forecasting heat waves and AQI for Tier-2 cities in Telangana</dd>
+      </dl>
+      <p class="tools reveal"><strong>Tools I reach for:</strong> Python, FastAPI, LangGraph, PostgreSQL with pgvector, Redis, vLLM, PyTorch, Neo4j, AWS, Docker.</p>
+      <figure class="plate plate-small reveal">
+        <div class="plate-frame"><img src="assets/vintage-crosley-radio-receiver-model-51-two.jpg" width="1789" height="1634" loading="lazy" decoding="async" alt="A 1924 Crosley Model 51 receiver in a wooden box with its lid open and a large tuning dial"></div>
+        <figcaption>Crosley Model 51, 1924. Photo: Joe Haupt, CC BY-SA 2.0.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 107.1 · REQUEST LINE ============ -->
+<section id="contact" class="station contact" data-freq="107.1" data-station="Request line"
+  data-teaser="Hiring, building something, or just saying hi.">
+  <form class="coupon" data-request novalidate>
+    <div class="coupon-left">
+      <h2 class="coupon-head reveal">Call the request line</h2>
+      <figure class="plate plate-coupon reveal">
+        <div class="plate-frame"><img src="assets/international-labour-day-edit-a-thon-aeriola.jpg" width="1920" height="1282" loading="lazy" decoding="async" alt="A Westinghouse Aeriola Sr. receiver in an open wooden case on a table, with headphones and a crystal-radio coil beside it"></div>
+        <figcaption>Aeriola Sr., 1921–22, with headphones. Photo: Fourandsixty, CC BY-SA 4.0.</figcaption>
+      </figure>
+      <p class="reveal">107.1 FM. Hiring, building something that talks, or swapping notes? Fill this in and your email app opens with it already written.</p>
+    </div>
+    <div class="coupon-right">
+      <label class="visually-hidden" for="f-name">Your name</label>
+      <input id="f-name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+      <label class="visually-hidden" for="f-org">Company or project</label>
+      <input id="f-org" name="org" type="text" placeholder="Company or project" autocomplete="organization">
+      <label class="visually-hidden" for="f-about">What it's about</label>
+      <select id="f-about" name="about">
+        <option>A role on your team</option>
+        <option>A project to build together</option>
+        <option>Research or writing</option>
+        <option>Just saying hi</option>
+      </select>
+      <label class="visually-hidden" for="f-msg">Your message</label>
+      <textarea id="f-msg" name="message" rows="4" placeholder="Your message" required></textarea>
+      <button class="submit" type="submit">Send the request</button>
+      <p class="form-note" data-form-note role="status"></p>
+    </div>
+  </form>
+</section>
+
+</main>
+
+<!-- ============ THE QSL CARD ============ -->
+<footer class="qsl-wrap">
+  <div class="qsl">
+    <p class="callsign">Ansh Tandon</p>
+    <div class="qsl-grid">
+      <div class="qsl-msg">
+        <p class="qsl-sign">73, Ansh</p>
+        <p>Radio operators send a QSL card to say “I heard you”. This is mine. In radio shorthand, 73 means best regards.</p>
+        <p>Thanks for listening.</p>
+      </div>
+      <div class="qsl-address">
+        <figure class="stamp">
+          <img src="assets/vacuum-tube-radio-receiver-philips-208u-05.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="A Philips 208U bakelite radio with a cloth speaker and a tall dial window">
+        </figure>
+        <ul>
+          <li><a href="mailto:anshtandon1503@gmail.com">anshtandon1503@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/ansh-tandon-a94639221/" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/ansh-tandon" rel="noopener">GitHub</a></li>
+          <li><a href="#" data-medium rel="noopener">Medium</a></li>
+          <li><a href="assets/Ansh_Tandon_Resume.pdf" download>Résumé (PDF)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="imprint">
+      <p>© 2026 Ansh Tandon. Broadcasting from Hyderabad on 88.5 to 107.1 FM.</p>
+      <p>Pictures from Wikimedia Commons, shown unaltered:
+        <a href="https://commons.wikimedia.org/wiki/File:Vacuum_tube_radio_receiver_Philips_680A_IMG_7964.jpg" rel="noopener">Philips 680A</a> and
+        <a href="https://commons.wikimedia.org/wiki/File:Vacuum_tube_radio_receiver_Philips_208U-05_IMG_7718.jpg" rel="noopener">Philips 208U-05</a> by Alex P. Kok,
+        <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a>;
+        <a href="https://commons.wikimedia.org/wiki/File:Vintage_Heathkit_Radio_Receiver,_Model_EK-2,_AM_%26_SW_Bands,_DIY_Kit_Radio,_6_Vacuum_Tubes,_Made_In_USA,_Circa_1960_(32127931573).jpg" rel="noopener">Heathkit EK-2</a>,
+        <a href="https://commons.wikimedia.org/wiki/File:Vintage_Atwater_Kent_Breadboard_Radio,_Circa_1920s_(9178625618).jpg" rel="noopener">Atwater Kent breadboard</a>,
+        <a href="https://commons.wikimedia.org/w/index.php?curid=87674294" rel="noopener">De Forest D-10 advertisement</a> and
+        <a href="https://commons.wikimedia.org/wiki/File:Vintage_Crosley_Radio_Receiver,_Model_51,_Two_Vacuum_Tube_Regenerative_Receiver,_Requires_External_Speaker-Headphone,_Made_In_USA,_Circa_1924_(32501524564).jpg" rel="noopener">Crosley 51</a> by Joe Haupt,
+        <a href="https://creativecommons.org/licenses/by-sa/2.0" rel="noopener">CC BY-SA 2.0</a>;
+        <a href="https://commons.wikimedia.org/w/index.php?curid=39930204" rel="noopener">Aeriola Sr. receiver</a> by Fourandsixty,
+        <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- The tuning rail: its own column on wide screens, its needle follows the scroll -->
+<aside class="pocket" data-pocket aria-label="Tuning rail">
+  <p class="pocket-readout"><span data-pocket-freq>88.5</span> <span class="pocket-name" data-pocket-name>Hello</span></p>
+  <div class="pocket-window" role="slider" aria-orientation="vertical" tabindex="0" aria-label="Tuning rail: jump between stations" aria-valuemin="87.5" aria-valuemax="108" aria-valuenow="88.5" aria-valuetext="88.5 FM, Hello">
+    <svg class="dial-ticks" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 100"></svg>
+    <div class="dial-labels" aria-hidden="true"></div>
+    <canvas class="dial-static" aria-hidden="true"></canvas>
+    <div class="dial-needle" aria-hidden="true"></div>
+  </div>
+  <button class="pocket-sound" type="button" data-sound aria-pressed="false">Sound off</button>
+</aside>
+
+<script src="tuner.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+/* The ambient colour follows the playing track. Registered so it can animate. */
+@property --hue { syntax: '<number>'; inherits: true; initial-value: 18; }
+@property --amb { syntax: '<number>'; inherits: true; initial-value: 0.12; }
+
+:root {
+  --bg: #09090b;
+  --panel: #111114;
+  --panel-2: #18181d;
+  --panel-3: #222228;
+  --line: rgba(255, 255, 255, 0.07);
+  --line-2: rgba(255, 255, 255, 0.12);
+  --text: #f4f4f5;
+  --muted: #a1a1aa;
+  --faint: #6b6b75;
+  --accent: #ff6a3d;
+  --accent-hi: #ff8a63;
+  --accent-ink: #160803;
+  --radius: 14px;
+  --font: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Geist Mono', ui-monospace, 'Cascadia Code', monospace;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --player-h: 88px;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+input, select, textarea { font: inherit; color: inherit; }
+img, svg, canvas { display: block; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* scrollbars that stay out of the way */
+* { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.14) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: rgba(255,255,255,.12); border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; }
+*::-webkit-scrollbar-thumb:hover { background-color: rgba(255,255,255,.22); }
+
+/* shared bits */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 44px; padding: 0 20px; border-radius: 999px; font-weight: 600; font-size: 14px;
+  transition: transform .18s var(--ease), background-color .2s, color .2s, border-color .2s;
+  white-space: nowrap;
+}
+.btn:active { transform: scale(.96); }
+.btn-outline { border: 1px solid var(--line-2); color: var(--text); }
+.btn-outline:hover { border-color: rgba(255,255,255,.4); background: rgba(255,255,255,.04); }
+.btn-ghost { color: var(--muted); }
+.btn-ghost:hover { color: var(--text); }
+.btn-accent { background: var(--accent); color: var(--accent-ink); }
+.btn-accent:hover { background: var(--accent-hi); }
+
+.play-fab {
+  width: 56px; height: 56px; border-radius: 50%; flex: none;
+  display: grid; place-items: center;
+  background: var(--accent); color: var(--accent-ink);
+  box-shadow: 0 8px 28px -8px rgba(255, 106, 61, .7);
+  transition: transform .2s var(--ease), background-color .2s;
+}
+.play-fab:hover { transform: scale(1.06); background: var(--accent-hi); }
+.play-fab:active { transform: scale(.95); }
+
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 14px; }
+.section-head h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.section-head .more { font-size: 13px; color: var(--muted); font-weight: 600; }
+.section-head .more:hover { color: var(--text); }
+
+.chip {
+  display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px;
+  background: var(--panel-3); color: var(--text); font-size: 12.5px; font-weight: 500;
+  transition: background-color .2s;
+}
+.chip:hover { background: #2c2c34; }
+
+.mono { font-family: var(--mono); font-feature-settings: 'tnum'; }
+
+/* view transitions */
+.view-enter-active { transition: opacity .35s var(--ease), transform .35s var(--ease); }
+.view-leave-active { transition: opacity .15s ease; }
+.view-enter-from { opacity: 0; transform: translateY(10px); }
+.view-leave-to { opacity: 0; }
+
+.rise { animation: rise .6s var(--ease) both; animation-delay: var(--d, 0ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
