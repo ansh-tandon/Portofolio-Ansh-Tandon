@@ -65,6 +65,14 @@ export const backstage = [
     caption: 'Computer Science and Engineering, specialising in AI and ML. Registration numbers blurred.'
   },
   {
+    id: 'iiit-id', chapter: '2026 · IIIT Dharwad',
+    src: 'backstage/iiit-id.jpg', w: 800, h: 1271,
+    title: 'Back to school: M.Tech at IIIT Dharwad',
+    when: 'January 2026', where: 'IIIT Dharwad',
+    caption: 'My student ID for the M.Tech in Data Science and Artificial Intelligence, class of 2028. Roll number, QR code and signature blurred.',
+    track: 'polyglot'
+  },
+  {
     id: 'star', chapter: '2026 · ValueLabs',
     src: 'backstage/star-of-the-month.jpg', w: 800, h: 800,
     title: 'Star of the Month',
