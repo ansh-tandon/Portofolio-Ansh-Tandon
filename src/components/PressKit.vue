@@ -17,7 +17,7 @@ const metricsFor = key => {
   const list = ids
     ? ids.map(id => tracks.find(t => t.id === id))
     : tracks.filter(t => orgFor(t.artist) === orgs[key])
-  return list.filter(t => t && t.metric !== 'Paper').slice(0, 3)
+  return list.filter(t => t && !/springer|ijacen/i.test(t.artist)).slice(0, 3)
 }
 
 const work = career.filter(l => l.kind === 'work').map(l => ({
@@ -37,6 +37,15 @@ const bio = linerNotes.paragraphs.slice(0, 3).map(p => p.replace(/^Hi, I’m Ans
 const siteUrl = computed(() => location.origin + location.pathname)
 const siteLabel = computed(() => (location.host + location.pathname).replace(/\/$/, ''))
 const handle = url => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
+// icons on screen; the printed page shows the text next to each icon
+const contacts = computed(() => [
+  { label: 'Email', icon: 'mail', href: `mailto:${profile.email}`, text: profile.email },
+  { label: 'LinkedIn', icon: 'linkedin', href: profile.links.linkedin, text: handle(profile.links.linkedin), external: true },
+  { label: 'GitHub', icon: 'github', href: profile.links.github, text: handle(profile.links.github), external: true },
+  { label: 'Medium', icon: 'medium', href: profile.links.medium, text: handle(profile.links.medium), external: true },
+  { label: 'Résumé (PDF)', icon: 'download', href: profile.links.resume, text: 'Résumé (PDF)' },
+  { label: 'Portfolio', icon: 'link', href: siteUrl.value, text: siteLabel.value }
+])
 
 const summary = computed(() => [
   `${profile.name} · ${profile.role} · ${profile.location}`,
@@ -84,14 +93,15 @@ const print = () => window.print()
         <div class="pk-id">
           <h1>{{ profile.name }}</h1>
           <p class="pk-role">{{ profile.role }} · {{ profile.location }}</p>
-          <p class="pk-study"><Icon name="cap" :size="15" /> {{ mtech.detail }}, {{ mtech.school }} · {{ mtech.years }}</p>
+          <p class="pk-study"><Icon class="cap" name="cap" :size="15" /> {{ mtech.detail }}, {{ mtech.school }} · {{ mtech.years }}</p>
         </div>
-        <ul class="pk-contact">
-          <li><a :href="`mailto:${profile.email}`"><Icon name="mail" :size="14" /> {{ profile.email }}</a></li>
-          <li><a :href="profile.links.linkedin" target="_blank" rel="noopener"><Icon name="linkedin" :size="14" /> {{ handle(profile.links.linkedin) }}</a></li>
-          <li><a :href="profile.links.github" target="_blank" rel="noopener"><Icon name="github" :size="14" /> {{ handle(profile.links.github) }}</a></li>
-          <li><a :href="profile.links.medium" target="_blank" rel="noopener"><Icon name="medium" :size="14" /> {{ handle(profile.links.medium) }}</a></li>
-          <li><a :href="siteUrl"><Icon name="link" :size="14" /> {{ siteLabel }}</a></li>
+        <ul class="pk-contact" aria-label="Contact">
+          <li v-for="c in contacts" :key="c.label">
+            <a :href="c.href" :target="c.external ? '_blank' : undefined" :rel="c.external ? 'noopener' : undefined"
+              :aria-label="c.label" :title="`${c.label}: ${c.text}`">
+              <Icon :name="c.icon" :size="18" /><span class="ic-text">{{ c.text }}</span>
+            </a>
+          </li>
         </ul>
       </header>
 
@@ -125,7 +135,7 @@ const print = () => window.print()
           <section>
             <h2>Education</h2>
             <div v-for="s in study" :key="s.org.name" class="edu">
-              <OrgLogo :org="s.org" tile :height="34" />
+              <OrgLogo :org="s.org" tile :height="40" />
               <div>
                 <strong>{{ s.org.short || s.org.name }}</strong>
                 <span>{{ s.detail }}</span>
@@ -161,13 +171,18 @@ const print = () => window.print()
 .sheet-page { background: var(--panel-2); border-radius: 18px; padding: clamp(20px, 3vw, 36px); }
 
 .pk-head { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px 22px; align-items: center; }
+.pk-study .cap { flex: none; margin-top: 2px; }
 .pk-photo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
 h1 { font-size: clamp(34px, 4vw, 52px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
 .pk-role { font-size: 16px; font-weight: 600; margin-top: 6px; }
-.pk-study { display: flex; align-items: center; gap: 6px; color: hsl(212 95% 78%); font-size: 13.5px; font-weight: 600; margin-top: 4px; }
-.pk-contact { grid-column: 1 / -1; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; }
-.pk-contact a { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); transition: color .2s; }
-.pk-contact a:hover { color: var(--text); }
+.pk-study { display: flex; align-items: flex-start; gap: 6px; color: hsl(212 95% 78%); font-size: 13.5px; font-weight: 600; margin-top: 4px; }
+.pk-contact { grid-column: 2; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.pk-contact a {
+  width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--panel-3); color: var(--text); transition: background-color .2s, color .2s, transform .2s var(--ease);
+}
+.pk-contact a:hover { background: var(--accent); color: #fff; transform: translateY(-2px); }
+.ic-text { display: none; }
 
 .pk-bio { margin-top: 22px; display: flex; flex-direction: column; gap: 8px; max-width: 80ch; }
 .pk-bio p { font-size: 15px; color: #d4d4d8; }
@@ -185,31 +200,38 @@ h2 { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 
 .job-title { display: flex; flex-direction: column; min-width: 0; }
 .job-title strong { font-size: 15.5px; }
 .job-title strong span { color: var(--muted); font-weight: 500; }
-.job-role { font-size: 13.5px; }
-.job-role em { font-style: normal; color: var(--muted); margin-left: 4px; }
+.job-role { font-size: 13.5px; display: flex; flex-wrap: wrap; column-gap: 6px; }
+.job-role em { font-style: normal; color: var(--muted); white-space: nowrap; }
 .job-award { font-size: 12.5px; font-weight: 600; color: var(--accent-hi); }
 .job-metrics { list-style: none; margin: 10px 0 0 118px; display: flex; flex-direction: column; gap: 5px; font-size: 13.5px; color: #d4d4d8; }
 .job-metrics b { color: var(--text); font-variant-numeric: tabular-nums; }
 .job-metrics i { font-style: normal; color: var(--muted); }
 
 .pk-side { display: flex; flex-direction: column; gap: 24px; }
-.edu { display: flex; gap: 12px; align-items: center; }
-.edu + .edu { margin-top: 12px; }
+.edu { display: flex; gap: 14px; align-items: flex-start; }
+.edu + .edu { margin-top: 14px; }
 .edu div { display: flex; flex-direction: column; min-width: 0; }
 .edu strong { font-size: 14.5px; }
 .edu span { font-size: 13px; color: #d4d4d8; }
-.edu em { font-style: normal; font-size: 12.5px; color: var(--muted); }
+.edu em { font-style: normal; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
 .skills dt { font-size: 12.5px; font-weight: 700; color: var(--text); }
 .skills dd { font-size: 13px; color: var(--muted); margin: 2px 0 10px; }
 .pk-resume { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--accent-hi); }
 .pk-resume:hover { text-decoration: underline; }
 
-@container (max-width: 700px) {
-  .pk-cols { grid-template-columns: 1fr; }
+/* the middle pane is narrow next to the player: experience on its own row, education and skills side by side */
+@container (max-width: 920px) {
+  .pk-cols { grid-template-columns: 1fr; gap: 28px; }
+  .pk-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+  .pk-resume { grid-column: 1 / -1; }
+}
+@container (max-width: 640px) {
+  .pk-head { grid-template-columns: 72px minmax(0, 1fr); }
+  .pk-photo { width: 72px; height: 72px; }
+  .pk-contact { grid-column: 1 / -1; }
+  .pk-side { grid-template-columns: 1fr; }
 }
 @container (max-width: 560px) {
-  .pk-head { grid-template-columns: 64px minmax(0, 1fr); gap: 14px; }
-  .pk-photo { width: 64px; height: 64px; }
   .pk-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .job-metrics { margin-left: 0; }
   .pk-actions, .pk-actions .btn { width: 100%; }
@@ -236,6 +258,10 @@ h2 { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 
   .presskit .pk-photo { width: 62pt !important; height: 62pt !important; }
   .presskit .pk-contact { flex-direction: column !important; flex-wrap: nowrap !important; gap: 1pt !important; font-size: 8.5pt !important; }
   .presskit .pk-contact a, .presskit .pk-role { color: #222 !important; }
+  .presskit .pk-contact a { width: auto !important; height: auto !important; display: inline-flex !important; gap: 5pt; background: none !important; border-radius: 0 !important; }
+  .presskit .pk-contact svg { width: 9pt; height: 9pt; }
+  .presskit .ic-text { display: inline !important; }
+  .presskit .pk-side { display: flex !important; }
   .presskit .pk-study { color: #1d4f91 !important; font-size: 9pt !important; }
   .presskit .pk-role { font-size: 10.5pt !important; }
   .presskit .pk-bio { margin-top: 10pt !important; gap: 4pt !important; max-width: none !important; }

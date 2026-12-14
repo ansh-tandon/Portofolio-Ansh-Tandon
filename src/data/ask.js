@@ -112,7 +112,8 @@ export const topics = [
   {
     id: 'papers',
     keys: ['paper', 'papers', 'publish*', 'publication*', 'research', 'springer', 'journal', 'lionsense', 'xai', 'explainable'],
-    answer: 'Two papers. LionSense, on wildlife monitoring with deep learning and computer vision, in Springer Proceedings from AEOTIT at SVNIT Surat. And Illuminating the Black Box, on explainable AI, in the International Journal of Advance Computational Engineering and Networking.',
+    answer: 'Two papers, both from 2024. LionSense, in Springer’s Lecture Notes in Electrical Engineering from the AEOTIT conference: it detects and classifies individual lions with YOLOv5, reaching 86.8% classification accuracy. And Illuminating the Black Box, a survey of explainable AI in the International Journal of Advance Computational Engineering and Networking.',
+    action: { label: 'See the publications', href: '#/publications', icon: 'disc' },
     tracks: ['lionsense', 'xai']
   },
   {

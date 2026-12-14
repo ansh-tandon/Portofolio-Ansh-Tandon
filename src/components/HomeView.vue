@@ -40,19 +40,15 @@ const albumPlaying = id => state.playing && current.value.album.id === id
         <a class="studying rise" style="--d:160ms" href="#studio" @click.prevent="scrollToStudio"><Icon name="cap" :size="16" /> M.Tech student at {{ mtech.school }}</a>
         <p class="tagline rise" style="--d:180ms">{{ profile.tagline }}</p>
         <div class="actions rise" style="--d:220ms">
-          <button class="play-fab" type="button" :aria-label="state.playing ? 'Pause' : 'Play the album'" @click="toggle">
+          <button class="play-fab" type="button" :aria-label="state.playing ? 'Pause' : 'Play the career, with sound'" :title="state.playing ? 'Pause' : 'Play the career, with sound'" @click="toggle">
             <Icon :name="state.playing ? 'pause' : 'play'" :size="24" />
           </button>
-          <span class="hint">{{ state.playing ? 'Now playing: ' + current.title : 'Press play for the full career, with sound' }}</span>
+          <a class="btn btn-accent" href="#/ask"><Icon name="mic" :size="17" /> Ask the Artist</a>
+          <a class="btn btn-outline hero-resume" :href="profile.links.resume" download><Icon name="download" :size="17" /> Résumé</a>
         </div>
-        <div class="shipped rise" style="--d:240ms">
+        <div class="shipped rise" style="--d:260ms">
           <span>Shipped at</span>
           <a v-for="o in employers" :key="o.name" :href="o.url" target="_blank" rel="noopener" :title="o.name"><OrgLogo :org="o" :height="20" /></a>
-        </div>
-        <div class="cta rise" style="--d:260ms">
-          <a class="btn btn-accent" href="#/ask"><Icon name="mic" :size="17" /> Ask the Artist</a>
-          <a class="btn btn-outline" href="#/contact"><Icon name="mail" :size="17" /> Book Ansh</a>
-          <a class="btn btn-outline" :href="profile.links.resume" download><Icon name="download" :size="17" /> Résumé</a>
         </div>
       </div>
     </section>
@@ -67,22 +63,12 @@ const albumPlaying = id => state.playing && current.value.album.id === id
 
       <CareerTimeline />
 
-      <section id="studio" class="block studio">
-        <div class="studio-cover">
-          <CoverArt seed="iiit-dharwad-mtech" :hue="212" title="In the Studio" :subtitle="`${mtech.school} · ${mtech.years}`" animated :playing="state.playing && isCurrent(thesis.id)" />
+      <section class="block">
+        <div class="section-head">
+          <h2>Popular</h2>
+          <a class="more" href="#/album/work">See all work</a>
         </div>
-        <div class="studio-text">
-          <p class="studio-kicker">The next album, in the studio</p>
-          <h2>{{ mtech.detail }}</h2>
-          <p class="studio-school"><Icon name="cap" :size="17" /> {{ mtech.school }} · {{ mtech.years }}</p>
-          <p class="studio-thesis">{{ thesisLine }}</p>
-          <div class="studio-actions">
-            <button class="btn btn-accent" type="button" @click="playTrack(thesis.id)">
-              <Icon :name="state.playing && isCurrent(thesis.id) ? 'pause' : 'play'" :size="16" /> {{ state.playing && isCurrent(thesis.id) ? 'Pause' : 'Play' }} the thesis track
-            </button>
-            <a class="btn btn-outline" href="#/ask"><Icon name="mic" :size="16" /> Ask me about it</a>
-          </div>
-        </div>
+        <TrackList :tracks="popular" show-album :header="false" />
       </section>
 
       <section class="block hire">
@@ -99,16 +85,26 @@ const albumPlaying = id => state.playing && current.value.album.id === id
         </div>
       </section>
 
-      <section class="block">
-        <div class="section-head">
-          <h2>Popular</h2>
-          <a class="more" href="#/album/work">See all work</a>
-        </div>
-        <TrackList :tracks="popular" show-album :header="false" />
-      </section>
-
       <section class="block lab">
         <LatencyLab />
+      </section>
+
+      <section id="studio" class="block studio">
+        <div class="studio-cover">
+          <CoverArt seed="iiit-dharwad-mtech" :hue="212" title="In the Studio" :subtitle="`${mtech.school} · ${mtech.years}`" animated :playing="state.playing && isCurrent(thesis.id)" />
+        </div>
+        <div class="studio-text">
+          <p class="studio-kicker">Now studying</p>
+          <h2>{{ mtech.detail }}</h2>
+          <p class="studio-school"><Icon name="cap" :size="17" /> {{ mtech.school }} · {{ mtech.years }}</p>
+          <p class="studio-thesis">{{ thesisLine }}</p>
+          <div class="studio-actions">
+            <button class="btn btn-accent" type="button" @click="playTrack(thesis.id)">
+              <Icon :name="state.playing && isCurrent(thesis.id) ? 'pause' : 'play'" :size="16" /> {{ state.playing && isCurrent(thesis.id) ? 'Pause' : 'Play' }} the thesis track
+            </button>
+            <a class="btn btn-outline" href="#/ask"><Icon name="mic" :size="16" /> Ask me about it</a>
+          </div>
+        </div>
       </section>
 
       <section class="block">
@@ -153,16 +149,6 @@ const albumPlaying = id => state.playing && current.value.album.id === id
             </div>
             <strong>{{ a.title }}</strong>
             <span>{{ a.kind }} · {{ a.years }}</span>
-          </a>
-          <a href="#/notes" class="card rise" style="--d:210ms">
-            <div class="card-cover"><CoverArt seed="liner-notes" :hue="48" title="Liner Notes" subtitle="about · skills" /></div>
-            <strong>Liner Notes</strong>
-            <span>About, education, skills</span>
-          </a>
-          <a href="#/contact" class="card rise" style="--d:280ms">
-            <div class="card-cover"><CoverArt seed="book-ansh" :hue="350" title="Book Ansh" subtitle="roles · collabs" /></div>
-            <strong>Book Ansh</strong>
-            <span>Hiring or collaborating</span>
           </a>
         </div>
       </section>
@@ -209,24 +195,19 @@ const albumPlaying = id => state.playing && current.value.album.id === id
 h1 { font-size: clamp(48px, 7.4vw, 104px); font-weight: 800; letter-spacing: -0.045em; line-height: .92; margin: 8px 0 10px; }
 .role { font-size: 18px; font-weight: 600; }
 .tagline { color: var(--muted); max-width: 56ch; margin-top: 8px; font-size: 15.5px; }
-.actions { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
-.hint { color: var(--muted); font-size: 13.5px; }
-.cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.actions .play-fab { margin-right: 6px; }
 .shipped { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; margin-top: 22px; color: #a1a1aa; }
 .shipped > span { font-size: 13px; font-weight: 600; color: var(--muted); }
 .shipped a { display: inline-flex; padding: 4px 0; transition: color .2s, transform .2s var(--ease); }
 .shipped a:hover { color: #fff; transform: translateY(-1px); }
 
 .body { padding: 8px clamp(20px, 3vw, 40px) 48px; }
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 40px; }
-.stats li {
-  background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px;
-  transition: border-color .2s, transform .2s var(--ease);
-}
-.stats li:hover { border-color: rgba(255, 106, 61, .4); transform: translateY(-2px); }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 56px; }
+.stats li { background: var(--panel-2); border-radius: 12px; padding: 16px 18px; }
 .stats strong { display: block; font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; letter-spacing: -0.03em; color: var(--text); }
 .stats span { color: var(--muted); font-size: 13px; }
-.block + .block { margin-top: 40px; }
+.block + .block { margin-top: 56px; }
 
 .eps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .ep { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 12px; background: var(--panel-2); transition: background-color .2s, transform .2s var(--ease); }
@@ -245,7 +226,7 @@ h1 { font-size: clamp(48px, 7.4vw, 104px); font-weight: 800; letter-spacing: -0.
   background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .78)); font-size: 12.5px; color: #d4d4d8;
 }
 .still-cap strong { color: #fff; font-size: 14px; line-height: 1.25; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .card { padding: 12px; border-radius: 12px; display: flex; flex-direction: column; gap: 2px; transition: background-color .25s; }
 .card:hover { background: var(--panel-2); }
 .card-cover { position: relative; border-radius: 8px; overflow: hidden; margin-bottom: 10px; box-shadow: 0 10px 30px -14px rgba(0,0,0,.8); }
@@ -264,10 +245,10 @@ h1 { font-size: clamp(48px, 7.4vw, 104px); font-weight: 800; letter-spacing: -0.
 .studying:hover { background: hsl(212 80% 55% / .26); }
 .studio {
   display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: center; padding: 20px; border-radius: 16px;
-  background: linear-gradient(120deg, hsl(212 70% 32% / .5), hsl(212 70% 20% / .2) 60%, transparent); border: 1px solid hsl(212 80% 60% / .22);
+  background: var(--panel-2);
 }
 .studio-cover { border-radius: 10px; overflow: hidden; box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .8); }
-.studio-kicker { color: hsl(212 95% 78%); font-size: 13px; font-weight: 600; }
+.studio-kicker { color: var(--muted); font-size: 13px; font-weight: 600; }
 .studio h2 { font-size: clamp(22px, 2.3vw, 30px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; margin: 6px 0 8px; }
 .studio-school { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; }
 .studio-thesis { color: #d4d4d8; font-size: 15px; margin-top: 10px; max-width: 62ch; }
@@ -276,8 +257,7 @@ h1 { font-size: clamp(48px, 7.4vw, 104px); font-weight: 800; letter-spacing: -0.
 @media (max-width: 760px) { .studio { grid-template-columns: 1fr; } .studio-cover { width: min(200px, 60%); } }
 .hire {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 20px; align-items: center;
-  background: linear-gradient(120deg, rgba(255, 106, 61, .14), rgba(255, 106, 61, .03)); border: 1px solid rgba(255, 106, 61, .22);
-  border-radius: 16px; padding: 22px;
+  background: var(--panel-2); border-radius: 16px; padding: 22px;
 }
 .hire h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
 .hire p { color: var(--muted); font-size: 14px; margin-top: 6px; }
@@ -296,8 +276,10 @@ h1 { font-size: clamp(48px, 7.4vw, 104px); font-weight: 800; letter-spacing: -0.
 @media (max-width: 1100px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) {
   .hero { grid-template-columns: 1fr; align-items: start; }
-  .hero-photo { width: min(200px, 58%); }
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .hero-photo { width: min(168px, 48%); }
+  .hero-resume { display: none; } /* the top bar already has one */
+  .shipped { gap: 8px 16px; }
+  .grid { gap: 4px; }
   .card { padding: 8px; }
   .card-play { opacity: 1; transform: none; width: 42px; height: 42px; }
 }

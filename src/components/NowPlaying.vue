@@ -7,12 +7,16 @@ import CoverArt from './CoverArt.vue'
 import Visualizer from './Visualizer.vue'
 import Icon from './Icon.vue'
 import OrgLogo from './OrgLogo.vue'
+import SystemDiagram from './SystemDiagram.vue'
+import { diagrams } from '../data/diagrams.js'
 
 const props = defineProps({ inSheet: { type: Boolean, default: false } })
 defineEmits(['close'])
 const { state, current, upNext, activeLine, seekLine, toggle, next, prev, progress } = usePlayer()
 
 const org = computed(() => orgFor(current.value.artist))
+const diagram = computed(() => diagrams[current.value.id])
+const isGitHub = computed(() => /github\.com/.test(current.value.link || ''))
 
 // keep the active lyric in view inside its own box
 const box = ref(null)
@@ -66,6 +70,11 @@ watch([activeLine, () => current.value.id], async () => {
 
         <p class="np-summary">{{ current.summary }}</p>
 
+        <section v-if="diagram" class="card how">
+          <h3>How it works</h3>
+          <SystemDiagram :diagram="diagram" />
+        </section>
+
         <section class="card lyrics">
           <h3>Lyrics</h3>
           <div ref="box" class="lines">
@@ -79,7 +88,7 @@ watch([activeLine, () => current.value.id], async () => {
           <p class="produced">Produced with</p>
           <div class="chips"><span v-for="c in current.credits" :key="c" class="chip">{{ c }}</span></div>
           <a v-if="current.link" class="btn btn-outline src" :href="current.link" target="_blank" rel="noopener">
-            <Icon name="github" :size="17" /> Source on GitHub
+            <Icon :name="isGitHub ? 'github' : 'external'" :size="17" /> {{ isGitHub ? 'Source on GitHub' : 'Read the paper' }}
           </a>
         </section>
 

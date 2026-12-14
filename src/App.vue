@@ -16,10 +16,13 @@ import MatchView from './components/MatchView.vue'
 import BackstageView from './components/BackstageView.vue'
 import WritingView from './components/WritingView.vue'
 import PressKit from './components/PressKit.vue'
+import PublicationsView from './components/PublicationsView.vue'
 import WrappedView from './components/WrappedView.vue'
 import NowPlaying from './components/NowPlaying.vue'
 import EggTerminal from './components/EggTerminal.vue'
 import PlayerBar from './components/PlayerBar.vue'
+import CommandPalette from './components/CommandPalette.vue'
+import { palette, openPalette } from './composables/usePalette.js'
 
 const { state, current, toggle, next, prev } = usePlayer()
 const album = computed(() => albums.find(a => a.id === state.view.id))
@@ -35,6 +38,10 @@ watchEffect(() => {
 function onKey (e) {
   const tag = (e.target.tagName || '').toLowerCase()
   const field = ['input', 'textarea', 'select'].includes(tag) || e.target.isContentEditable
+  // Ctrl/Cmd + K, or "/" outside a text field, opens skill search
+  if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); palette.open ? (palette.open = false) : openPalette(); return }
+  if (e.key === '/' && !field && !palette.open) { e.preventDefault(); openPalette(); return }
+  if (palette.open) return
   // the easter egg listens everywhere, even while typing in a field
   if (!e.metaKey && !e.ctrlKey && !e.altKey) {
     const egged = feedKey(e.key)
@@ -66,6 +73,7 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
         <HomeView v-else-if="state.view.name === 'wrapped'" key="home" />
         <WritingView v-else-if="state.view.name === 'writing'" :key="viewKey" />
         <PressKit v-else-if="state.view.name === 'presskit'" :key="viewKey" />
+        <PublicationsView v-else-if="state.view.name === 'publications'" :key="viewKey" />
         <BackstageView v-else-if="state.view.name === 'backstage'" :key="viewKey" :id="state.view.id || ''" />
         <MatchView v-else-if="state.view.name === 'match'" :key="viewKey" />
         <PlaylistView v-else-if="state.view.name === 'playlist' || state.view.name === 'playlists'" :key="viewKey" :id="state.view.id || ''" />
@@ -79,6 +87,7 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
     <PlayerBar class="area-player" />
 
     <WrappedView v-if="state.view.name === 'wrapped'" />
+    <CommandPalette v-if="palette.open" />
     <EggTerminal v-if="egg.open" />
 
     <Transition name="sheet">

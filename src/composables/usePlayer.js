@@ -32,6 +32,7 @@ function parseHash () {
   if (kind === 'ask') return { name: 'ask' }
   if (kind === 'match') return { name: 'match' }
   if (kind === 'writing') return { name: 'writing' }
+  if (kind === 'publications') return { name: 'publications' }
   if (kind === 'wrapped') return { name: 'wrapped' }
   if (kind === 'backstage') return { name: 'backstage', id: id || '' }
   if (kind === 'presskit') return { name: 'presskit' }

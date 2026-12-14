@@ -17,7 +17,7 @@ const toYear = s => { const [y, m] = s.split('-').map(Number); return y + (m - 1
 const pct = y => ((Math.min(Math.max(y, START), END) - START) / (END - START)) * 100
 const fmt = s => { const [y, m] = s.split('-').map(Number); return `${MONTHS[m - 1]} ${y}` }
 const years = []
-for (let y = Math.ceil(START); y <= Math.floor(END); y++) years.push({ y, left: pct(y) })
+for (let y = Math.ceil(START); y <= Math.floor(END); y++) years.push({ y, left: pct(y), near: Math.abs(pct(y) - pct(TODAY)) < 7 })
 
 // every track of an org, in play order, so a lane plays as a little album
 const tracksOf = org => queue.filter(t => !t.album.hidden && orgFor(t.artist) === org).map(t => t.id)
@@ -73,7 +73,7 @@ const todayPct = todayLeft + '%'
 
     <div class="arrangement">
       <div class="ruler" aria-hidden="true">
-        <span v-for="t in years" :key="t.y" class="tick" :class="{ odd: t.y % 2 }" :style="{ left: t.left + '%' }">{{ t.y }}</span>
+        <span v-for="t in years" :key="t.y" class="tick" :class="{ odd: t.y % 2, near: t.near }" :style="{ left: t.left + '%' }">{{ t.y }}</span>
         <span class="today" :style="{ left: todayPct }">Today</span>
       </div>
 
@@ -111,6 +111,7 @@ const todayPct = todayLeft + '%'
 .arrangement { --tile: 104px; --gap: 16px; background: var(--panel-2); border-radius: 16px; padding: 12px 12px 10px; }
 .ruler { position: relative; height: 24px; margin: 0 8px 0 calc(8px + var(--tile) + var(--gap)); }
 .tick { position: absolute; top: 2px; transform: translateX(-50%); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tick.near { display: none; }
 .today {
   position: absolute; top: 0; transform: translateX(-50%); padding: 2px 8px; border-radius: 999px;
   background: #fff; color: #111; font-size: 11px; font-weight: 700; line-height: 16px; z-index: 1;

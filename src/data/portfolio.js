@@ -31,7 +31,7 @@ export const orgs = {
   ibm: { name: 'IBM', logo: 'logos/ibm.svg', ratio: 2.68, scale: 1, color: 'logos/ibm.svg', colorRatio: 2.68, url: 'https://www.ibm.com' },
   hyperverge: { name: 'HyperVerge', logo: 'logos/hyperverge.png', ratio: 6, scale: 0.74, color: 'logos/hyperverge.png', colorRatio: 6, url: 'https://hyperverge.co' },
   iiitdwd: { name: 'IIIT Dharwad', logo: 'logos/iiitdwd.svg', ratio: 1, scale: 1.45, color: 'logos/iiitdwd.svg', colorRatio: 1, url: 'https://www.iiitdwd.ac.in' },
-  srm: { name: 'SRM Institute of Science and Technology', short: 'SRM IST', logo: 'logos/srm.svg', ratio: 2.02, scale: 1.3, color: 'logos/srm-color.svg', colorRatio: 2.96, url: 'https://www.srmist.edu.in' }
+  srm: { name: 'SRM Institute of Science and Technology', short: 'SRM IST', logo: 'logos/srm.png', ratio: 2.08, scale: 1.3, color: 'logos/srm-color.png', colorRatio: 2.96, url: 'https://www.srmist.edu.in' }
 }
 
 // The org behind a track, read from its artist line ("ValueLabs", "M.Tech thesis · IIIT Dharwad").
@@ -244,28 +244,38 @@ export const albums = [
       {
         id: 'lionsense',
         title: 'LionSense',
-        artist: 'Springer Proceedings',
-        metric: 'Paper',
-        metricLabel: 'AEOTIT, SVNIT Surat',
-        summary: 'Redefining wildlife monitoring through deep learning and computer vision.',
+        artist: 'Springer · LNEE 2024',
+        metric: '86.8%',
+        metricLabel: 'lion classification accuracy (75.44% detection)',
+        summary: 'Detecting and classifying individual lions with YOLOv5: a model per facial feature, combined into one pipeline.',
+        link: 'https://link.springer.com/chapter/10.1007/978-981-97-4654-5_6',
         lyrics: [
-          'Deep learning and computer vision for monitoring wildlife',
-          'Published in Springer Proceedings (AEOTIT, SVNIT Surat)'
+          'Lion detection and classification with YOLOv5 and bounding boxes',
+          'EfficientNet-B3 pre-trained weights in place of the YOLOv5 defaults',
+          'Hand-labelled and annotated lion images for training',
+          'Separate models for eyes, ears, nose, whiskers and the full face',
+          'Full face and whiskers combined in one pipeline: 86.8% classification, 75.44% detection',
+          'Springer, Lecture Notes in Electrical Engineering (AEOTIT), pp. 55–67'
         ],
-        credits: ['Computer vision', 'Deep learning']
+        credits: ['YOLOv5', 'EfficientNet-B3', 'PyTorch', 'Computer vision']
       },
       {
         id: 'xai',
         title: 'Illuminating the Black Box',
-        artist: 'IJACEN',
-        metric: 'Paper',
-        metricLabel: 'International Journal of Advance Computational Engineering and Networking',
-        summary: 'A look at explainable AI and how it opens up a model’s reasoning.',
+        artist: 'IJACEN · 2024',
+        metric: 'Survey',
+        metricLabel: 'IJACEN Vol. 12, Issue 3, pp. 21–27',
+        summary: 'A survey of explainable AI: how it makes black-box models understandable, where it is used, and where it is heading.',
+        link: 'https://ijacen.iraj.in/paperdetails/20639',
         lyrics: [
-          'Explainable AI: methods that open up a model’s reasoning',
-          'Published in IJACEN'
+          'Why deep learning models behave like black boxes',
+          'Feature attribution, model visualisation, local and global explanations',
+          'Explainability in healthcare diagnostics, finance and law',
+          'Transparency against model complexity, privacy and security',
+          'Next: standard metrics for explanations, causal inference, user-centred interfaces',
+          'International Journal of Advance Computational Engineering and Networking, June 2024'
         ],
-        credits: ['XAI', 'SHAP', 'LIME']
+        credits: ['XAI', 'Feature attribution', 'SHAP', 'LIME']
       },
       {
         id: 'sih',
