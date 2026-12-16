@@ -133,7 +133,7 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
 .sheet-enter-from, .sheet-leave-to { transform: translateY(100%); opacity: .6; }
 
 @media (max-width: 1240px) {
-  .app { grid-template-columns: 240px minmax(0, 1fr); grid-template-areas: 'side main' 'player player'; }
+  .app { grid-template-columns: 252px minmax(0, 1fr); grid-template-areas: 'side main' 'player player'; }
   .area-now { display: none; }
 }
 @media (max-width: 820px) {

@@ -33,7 +33,7 @@ A résumé is a list. A music player is a list you want to press play on. The si
 
 | Music player | Portfolio |
 | --- | --- |
-| Album | A stage of my career: *In Production* (work), *Projects*, *B-Sides* (research and early work) |
+| Album | A stage of my career: *In Production* (work), *After Hours* (thesis and side projects), *B-Sides* (papers, hackathons and awards) |
 | Track | One job or project |
 | Duration column | The headline number, for example `580 ms` p95 latency or `5.03M` rows migrated |
 | Lyrics | What I built and what it achieved, one line at a time as the track plays |
@@ -106,7 +106,7 @@ flowchart LR
   MatchH -->|structured output| Claude
 ```
 
-- **One source of truth.** Every word on the site lives in `src/data/`. `server/knowledge.js` builds the AI's system prompt from those same files, so the AI can't drift away from what the page says.
+- **One source of truth.** The career content lives in `src/data/`. `server/knowledge.js` builds the AI's system prompt from the same files (`portfolio.js`, `ask.js` and `writing.js`), so the AI can't drift away from what the page says.
 - **The same handlers everywhere.** The handlers in `server/` are plain Node `(req, res)` functions. On Vercel, `api/ask.js` and `api/match.js` wrap them. During `npm run dev` and `npm run preview`, a small Vite plugin in `vite.config.js` mounts them at the same paths. So the AI features work locally exactly as they do in production.
 - **It degrades gracefully.** If `/api/*` is missing (a static host) or has no key, the client says so once and switches to the offline engines. The site never breaks.
 - **The key stays on the server.** `vite.config.js` copies `ANTHROPIC_API_KEY` from `.env` into `process.env` for the server only. Nothing with a `VITE_` prefix exists, so the key can't end up in the client bundle.
@@ -196,7 +196,7 @@ Never edit the components to change what the site says. Everything is in `src/da
 
 ## API reference
 
-Both endpoints take JSON, are rate-limited per IP in memory, and return `{ "error": "<code>" }` on failure. The error codes are `bad-request`, `empty`, `busy`, `not-configured`, `api` and `network`.
+Both endpoints take JSON, are rate-limited per IP in memory, and return `{ "error": "<code>" }` on failure. Both can return `method`, `bad-request`, `busy`, `not-configured`, `api` and `network`. Ask adds `empty`; Match adds `too-short`, `refusal` and `incomplete`. If Ask fails after it has started streaming, the code arrives as an `error` line instead.
 
 ### `POST /api/ask`
 
@@ -221,7 +221,7 @@ Streams an answer as **newline-delimited JSON** (`application/x-ndjson`).
 ### `POST /api/match`
 
 ```jsonc
-// request: the job description, 80 to 12,000 characters
+// request: the job description: at least 80 characters, cut off at 12,000
 { "jd": "Senior AI Engineer…" }
 
 // response
@@ -263,7 +263,7 @@ Any other static host (Netlify, GitHub Pages) works for the static build: run `n
 - Every control can be reached by keyboard, with visible focus styles.
 - Live regions announce state changes, and images have alt text.
 - `prefers-reduced-motion` is respected: the Backstage reel starts paused, and the grain and drift effects stop.
-- Phones get their own layout: a bottom tab bar and a full-screen Now Playing sheet.
+- Phones get their own layout: a scrolling tab bar at the top and a full-screen Now Playing sheet.
 - The press kit has a print stylesheet that fits on one A4 page.
 
 ## Keyboard shortcuts
