@@ -65,6 +65,7 @@ const work = queue.filter(t => !t.album.hidden)
 const skills = linerNotes.skills.flatMap(g => g.items.map(item => ({ item, group: g.group })))
 
 const pages = [
+  { label: '30-second tour', sub: 'Three projects, back to back', href: '#/tour', icon: 'play' },
   { label: 'Ask the Artist', sub: 'Ask anything about Ansh, by voice or text', href: '#/ask', icon: 'mic' },
   { label: 'Match a job', sub: 'Paste a job description and see the fit', href: '#/match', icon: 'target' },
   { label: 'Hiring playlists', sub: 'The most relevant work for your role', href: '#/playlist', icon: 'list' },

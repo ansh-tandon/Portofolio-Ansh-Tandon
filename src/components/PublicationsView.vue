@@ -4,11 +4,13 @@ import { publications, apa, bibtex } from '../data/publications.js'
 import { usePlayer } from '../composables/usePlayer.js'
 import CoverArt from './CoverArt.vue'
 import Icon from './Icon.vue'
+import ShareButton from './ShareButton.vue'
 
 // Each paper is a 7" single: a sleeve with the record peeking out. Hover pulls the record out,
 // playing it spins the record and plays the paper's track in the player.
 const { state, current, playTrack } = usePlayer()
-const sel = ref(publications[0].id)
+const props = defineProps({ id: { type: String, default: '' } })
+const sel = ref((publications.find(p => p.id === props.id) || publications[0]).id)
 const pub = computed(() => publications.find(p => p.id === sel.value))
 const spinning = p => state.playing && current.value.id === p.track
 const fmt = ref('apa')
@@ -78,6 +80,7 @@ function play (p) { sel.value = p.id; playTrack(p.track) }
           <a v-if="pub.url" class="icon-link" :href="pub.url" target="_blank" rel="noopener" :aria-label="`Read on ${pub.label}`" :title="`Read on ${pub.label}`">
             <Icon name="external" :size="18" />
           </a>
+          <ShareButton class="icon-link" icon :path="`paper/${pub.id}`" :title="pub.short" />
           <a class="icon-link" href="#/ask" aria-label="Ask Ansh about this paper" title="Ask Ansh about this paper"><Icon name="mic" :size="18" /></a>
         </div>
 

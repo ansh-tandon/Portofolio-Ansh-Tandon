@@ -3,19 +3,22 @@ import { computed } from 'vue'
 import { usePlayer } from '../composables/usePlayer.js'
 
 // A pipeline that lights up step by step as the track plays. Click a step to jump there.
-const props = defineProps({ diagram: { type: Object, required: true } })
-const { state, progress, current, seekLine } = usePlayer()
+// `trackId` is for pages about one track: the diagram stays unlit until that track is the one playing.
+const props = defineProps({ diagram: { type: Object, required: true }, trackId: { type: String, default: '' } })
+const { state, progress, current, seekLine, playTrack } = usePlayer()
+const live = computed(() => !props.trackId || current.value.id === props.trackId)
 
 const n = computed(() => props.diagram.nodes.length)
-const active = computed(() => Math.min(n.value - 1, Math.floor(progress.value * n.value)))
+const active = computed(() => !live.value ? -1 : Math.min(n.value - 1, Math.floor(progress.value * n.value)))
 function jump (i) {
+  if (!live.value) playTrack(props.trackId)
   const lines = current.value.lyrics.length
   seekLine(Math.min(lines - 1, Math.round((i / n.value) * lines)))
 }
 </script>
 
 <template>
-  <ol class="flow" :class="{ playing: state.playing }">
+  <ol class="flow" :class="{ playing: state.playing && live }">
     <li v-for="(node, i) in diagram.nodes" :key="node.label" class="step"
       :class="{ on: i === active, past: i < active }">
       <button type="button" class="step-btn" :aria-current="i === active ? 'step' : undefined" @click="jump(i)">

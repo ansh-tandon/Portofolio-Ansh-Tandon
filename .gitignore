@@ -11,3 +11,6 @@ dist/
 
 # original, unredacted photos (the site uses public/backstage/)
 photos/
+
+# videos made for posting, not part of the site
+linkedin/

@@ -32,7 +32,9 @@ function parseHash () {
   if (kind === 'ask') return { name: 'ask' }
   if (kind === 'match') return { name: 'match' }
   if (kind === 'writing') return { name: 'writing' }
-  if (kind === 'publications') return { name: 'publications' }
+  if (kind === 'track' && allTrackIds.includes(id)) return { name: 'track', id }
+  if (kind === 'tour') return { name: 'tour' }
+  if (kind === 'publications') return { name: 'publications', id: id || '' }
   if (kind === 'wrapped') return { name: 'wrapped' }
   if (kind === 'backstage') return { name: 'backstage', id: id || '' }
   if (kind === 'presskit') return { name: 'presskit' }
@@ -111,9 +113,9 @@ function playAlbum (albumId) {
   if (current.value.album.id === albumId && state.playing) return
   jumpTo(i)
 }
-function playPlaylist (ids, name) {
+function playPlaylist (ids, name, startId = ids[0]) {
   useOrder(ids, name)
-  jumpTo(state.order[0])
+  jumpTo(indexOfId(startId))
 }
 function next (auto = false) {
   state.index = state.order[(position.value + 1) % state.order.length]

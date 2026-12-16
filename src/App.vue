@@ -18,6 +18,8 @@ import WritingView from './components/WritingView.vue'
 import PressKit from './components/PressKit.vue'
 import PublicationsView from './components/PublicationsView.vue'
 import WrappedView from './components/WrappedView.vue'
+import TourView from './components/TourView.vue'
+import TrackView from './components/TrackView.vue'
 import NowPlaying from './components/NowPlaying.vue'
 import EggTerminal from './components/EggTerminal.vue'
 import PlayerBar from './components/PlayerBar.vue'
@@ -70,10 +72,11 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
         <LinerNotes v-else-if="state.view.name === 'notes'" :key="viewKey" />
         <ContactView v-else-if="state.view.name === 'contact'" :key="viewKey" />
         <AskView v-else-if="state.view.name === 'ask'" :key="viewKey" />
-        <HomeView v-else-if="state.view.name === 'wrapped'" key="home" />
+        <HomeView v-else-if="state.view.name === 'wrapped' || state.view.name === 'tour'" key="home" />
+        <TrackView v-else-if="state.view.name === 'track'" :key="viewKey" :id="state.view.id" />
         <WritingView v-else-if="state.view.name === 'writing'" :key="viewKey" />
         <PressKit v-else-if="state.view.name === 'presskit'" :key="viewKey" />
-        <PublicationsView v-else-if="state.view.name === 'publications'" :key="viewKey" />
+        <PublicationsView v-else-if="state.view.name === 'publications'" :key="viewKey" :id="state.view.id" />
         <BackstageView v-else-if="state.view.name === 'backstage'" :key="viewKey" :id="state.view.id || ''" />
         <MatchView v-else-if="state.view.name === 'match'" :key="viewKey" />
         <PlaylistView v-else-if="state.view.name === 'playlist' || state.view.name === 'playlists'" :key="viewKey" :id="state.view.id || ''" />
@@ -87,6 +90,7 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
     <PlayerBar class="area-player" />
 
     <WrappedView v-if="state.view.name === 'wrapped'" />
+    <TourView v-if="state.view.name === 'tour'" />
     <CommandPalette v-if="palette.open" />
     <EggTerminal v-if="egg.open" />
 

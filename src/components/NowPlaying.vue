@@ -6,6 +6,7 @@ import { photosForTrack } from '../data/backstage.js'
 import CoverArt from './CoverArt.vue'
 import Visualizer from './Visualizer.vue'
 import Icon from './Icon.vue'
+import ShareButton from './ShareButton.vue'
 import OrgLogo from './OrgLogo.vue'
 import SystemDiagram from './SystemDiagram.vue'
 import { diagrams } from '../data/diagrams.js'
@@ -37,6 +38,7 @@ watch([activeLine, () => current.value.id], async () => {
         <span>{{ state.orderName ? 'Playing from playlist' : 'Now playing' }}</span>
         <a :href="state.orderName ? '#/playlist' : `#/album/${current.album.id}`" @click="$emit('close')">{{ state.orderName || current.album.title }}</a>
       </div>
+      <ShareButton v-if="!current.album.hidden" class="np-share" icon :path="`track/${current.id}`" :title="current.title" />
     </header>
 
     <Transition name="swap" mode="out-in">
@@ -47,7 +49,7 @@ watch([activeLine, () => current.value.id], async () => {
         </div>
 
         <div class="np-title">
-          <h2>{{ current.title }}</h2>
+          <h2><a v-if="!current.album.hidden" :href="`#/track/${current.id}`" @click="$emit('close')">{{ current.title }}</a><template v-else>{{ current.title }}</template></h2>
           <p class="np-artist">
             <OrgLogo v-if="org" :org="org" :height="17" />
             <span v-if="!org || org.name !== current.artist">{{ current.artist }}</span>
@@ -137,6 +139,8 @@ watch([activeLine, () => current.value.id], async () => {
 .np-where a:hover { text-decoration: underline; }
 .sheet .np-head { justify-content: center; text-align: center; position: relative; }
 .sheet .np-head .icon-btn { position: absolute; left: 0; }
+.np-share { margin-left: auto; }
+.sheet .np-share { position: absolute; right: 0; }
 .icon-btn {
   width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; color: var(--muted);
   transition: color .2s, background-color .2s, transform .15s;
@@ -148,6 +152,7 @@ watch([activeLine, () => current.value.id], async () => {
 .np-viz { position: absolute; left: 14px; right: 14px; bottom: 12px; height: 56px; opacity: .95; }
 .np-title { margin: 16px 0 6px; }
 .np-title h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
+.np-title h2 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .np-title p { color: var(--muted); }
 .np-artist { display: flex; align-items: center; gap: 8px; min-height: 22px; margin-top: 4px; }
 .np-artist .org-logo { color: #d4d4d8; }

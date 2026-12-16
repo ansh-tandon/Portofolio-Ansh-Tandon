@@ -1,11 +1,12 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { playlists } from '../data/playlists.js'
 import { profile } from '../data/portfolio.js'
 import { usePlayer } from '../composables/usePlayer.js'
 import CoverArt from './CoverArt.vue'
 import TrackList from './TrackList.vue'
 import Icon from './Icon.vue'
+import ShareButton from './ShareButton.vue'
 
 const props = defineProps({ id: { type: String, default: '' } })
 const { state, toggle, playPlaylist, trackById } = usePlayer()
@@ -15,15 +16,6 @@ const tracks = computed(() => list.value ? list.value.tracks.map(trackById).filt
 const name = computed(() => list.value ? `Made for ${list.value.role}` : '')
 const isPlayingThis = computed(() => state.playing && state.orderName === name.value)
 const tint = computed(() => `hsl(${list.value?.hue ?? 18} 80% 55% / .22)`)
-
-const copied = ref(false)
-async function share () {
-  const url = location.href
-  try {
-    if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ title: `${profile.name} · ${name.value}`, url })
-    else { await navigator.clipboard.writeText(url); copied.value = true; setTimeout(() => (copied.value = false), 1800) }
-  } catch {}
-}
 </script>
 
 <template>
@@ -68,9 +60,7 @@ async function share () {
           @click="isPlayingThis ? toggle() : playPlaylist(list.tracks, name)">
           <Icon :name="isPlayingThis ? 'pause' : 'play'" :size="24" />
         </button>
-        <button class="btn btn-outline" type="button" @click="share">
-          <Icon :name="copied ? 'check' : 'link'" :size="17" /> {{ copied ? 'Link copied' : 'Share with your team' }}
-        </button>
+        <ShareButton :path="`playlist/${list.id}`" :title="`${profile.name} · ${name}`" label="Share with your team" />
         <a class="btn btn-outline" :href="profile.links.resume" download><Icon name="download" :size="17" /> Résumé</a>
         <a class="btn btn-accent" href="#/contact"><Icon name="mail" :size="17" /> Book Ansh</a>
       </div>

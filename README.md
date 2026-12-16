@@ -14,6 +14,7 @@ Built with Vue 3 and Vite. The two AI features call Claude through small serverl
 - [Features](#features)
 - [Tech stack](#tech-stack)
 - [How it works](#how-it-works)
+- [Share links](#share-links)
 - [Project structure](#project-structure)
 - [Running it locally](#running-it-locally)
 - [Environment variables](#environment-variables)
@@ -47,7 +48,9 @@ Pressing play starts a small synth made in the browser with Web Audio (no audio 
 | Page | Route | What it does |
 | --- | --- | --- |
 | **Home** | `#/` | Artist page: portrait, headline numbers, the companies I've worked for, a career timeline laid out like DAW lanes, and a latency lab you can play with. |
+| **30-second tour** | `#/tour` | Three projects, ten seconds each, for anyone who won't explore: a call being answered, a deal coach learning to agree with reviewers, and 5.03M rows changing database. |
 | **Albums** | `#/album/<id>` | The tracklists. Each track has a metric, a summary, lyrics and credits. |
+| **Track** | `#/track/<id>` | One project on its own page: what I did, how it works and what it's built with. Shared project links open here. |
 | **Now Playing** | side panel | The current track, with a **live system diagram** of how it's built that lights up step by step as the track plays. |
 | **Ask the Artist** | `#/ask` | Ask anything about my work by typing or by voice. Claude answers live, only from my record, and suggests tracks to play. With no API key it falls back to a local answer engine. |
 | **Match a job** | `#/match` | Paste a job description. Each requirement is marked *strong*, *partial* or *not on record*, with evidence. You also get a setlist of my most relevant work and a short note a recruiter can forward. It works offline too, as a simpler skill match. |
@@ -111,6 +114,25 @@ flowchart LR
 - **It degrades gracefully.** If `/api/*` is missing (a static host) or has no key, the client says so once and switches to the offline engines. The site never breaks.
 - **The key stays on the server.** `vite.config.js` copies `ANTHROPIC_API_KEY` from `.env` into `process.env` for the server only. Nothing with a `VITE_` prefix exists, so the key can't end up in the client bundle.
 
+## Share links
+
+Everything after `#` is invisible to LinkedIn, Slack and WhatsApp, so a plain `/#/track/voice-agent` link always shows the general preview. Each project, playlist and paper, plus the tour and the job matcher, therefore has a real address with its own preview card:
+
+| Address | Opens |
+| --- | --- |
+| `/track/<id>/` | a project |
+| `/playlist/<id>/` | a hiring playlist |
+| `/paper/<id>/` | a paper |
+| `/tour/`, `/match/` | the tour, the job matcher |
+
+The **Share** buttons on the site copy these addresses. Post those, not the address bar.
+
+- **The list** is `src/data/share.js`, built from the content files, so a new track gets its address automatically.
+- **The pages** are written by a small plugin in `vite.config.js` at build time: each holds its own preview tags and sends people on to the app.
+- **The images** are drawn by `npm run og` into `public/og/`, using the same cover-art code as the site. Run it after adding or changing a track, playlist or paper, and commit the result. It needs Node 22 or later and Chrome or Edge.
+
+Previews need the site's full address. Vercel fills it in; on other hosts, set `SITE_URL`. After a change, refresh LinkedIn's saved copy with its [Post Inspector](https://www.linkedin.com/post-inspector/).
+
 ## Project structure
 
 ```
@@ -130,11 +152,12 @@ flowchart LR
 │   ├── components/         one file per view or widget
 │   ├── composables/        state and logic (player, synth, voice, ask, match, egg, wrapped, palette)
 │   └── data/               ALL the content (see "Editing the content")
-├── public/                 served as-is: résumé PDF, portrait, OG image, logos/, backstage/
+├── public/                 served as-is: résumé PDF, portrait, logos/, backstage/, og/ (link previews)
+├── scripts/og.mjs          draws the link-preview images
 ├── docs/screenshots/       images for this README
 ├── _radio-v1/              the first prototype (an FM-radio tuner), kept for reference
 ├── index.html              meta tags and link previews (__SITE__ is filled in at build time)
-├── vite.config.js          Vue plugin, the local /api routes, link-preview URLs
+├── vite.config.js          Vue plugin, the local /api routes, share pages and link-preview URLs
 ├── vercel.json             function time limits
 └── .env.example            the environment variables, documented
 ```
@@ -163,6 +186,7 @@ npm run dev
 | `npm run dev` | Dev server with hot reload, plus `/api/ask` and `/api/match` (edits to `server/` apply without a restart). |
 | `npm run build` | Production build into `dist/` (static files). |
 | `npm run preview` | Serves `dist/` locally, with the API routes, to check the production build. |
+| `npm run og` | Redraws the link-preview images (see [Share links](#share-links)). |
 
 ## Environment variables
 
@@ -187,10 +211,12 @@ Never edit the components to change what the site says. Everything is in `src/da
 | `playlists.js` | Hiring playlists: a role, a pitch and an ordered list of track ids. |
 | `publications.js` | Papers: authors, venue, DOI, key numbers, abstract and the track each one plays. |
 | `writing.js` | Medium articles. |
+| `tour.js` | The 30-second tour: which three tracks, and their captions. Each scene's animation is drawn in `TourView.vue`, so a new track needs a new scene there. |
+| `share.js` | Which pages get their own share link and preview. |
 | `backstage.js` | Backstage photos, in date order, each with a `chapter` and an optional `track`. |
 | `ask.js` | Topics and answers for the offline Ask engine. |
 
-**To add a track:** add an object to an album's `tracks` in `portfolio.js` with a unique `id`. Optionally add a diagram under the same id in `diagrams.js`, and list the id in any playlists. The AI picks it up automatically, because its prompt is built from these files.
+**To add a track:** add an object to an album's `tracks` in `portfolio.js` with a unique `id`. Optionally add a diagram under the same id in `diagrams.js`, list the id in any playlists, and run `npm run og` to draw its preview image. The AI picks it up automatically, because its prompt is built from these files.
 
 **To add a Backstage photo:** resize it to about 800 px wide, blur anything private (ID numbers, QR codes, signatures), save it in `public/backstage/`, and add an entry to `backstage.js` in date order.
 
@@ -273,7 +299,7 @@ Any other static host (Netlify, GitHub Pages) works for the static build: run `n
 | <kbd>Space</kbd> | Play or pause |
 | <kbd>N</kbd> / <kbd>P</kbd> | Next or previous track |
 | <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd>, or <kbd>/</kbd> | Skill search |
-| <kbd>←</kbd> <kbd>→</kbd> | Previous or next photo in Backstage |
+| <kbd>←</kbd> <kbd>→</kbd> | Previous or next photo in Backstage, or scene in the tour |
 | <kbd>Esc</kbd> | Close a sheet, dialog or photo |
 
 ## Credits

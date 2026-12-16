@@ -40,11 +40,8 @@ const albumPlaying = id => state.playing && current.value.album.id === id
         <a class="studying rise" style="--d:160ms" href="#studio" @click.prevent="scrollToStudio"><Icon name="cap" :size="16" /> M.Tech student at {{ mtech.school }}</a>
         <p class="tagline rise" style="--d:180ms">{{ profile.tagline }}</p>
         <div class="actions rise" style="--d:220ms">
-          <button class="play-fab" type="button" :aria-label="state.playing ? 'Pause' : 'Play the career, with sound'" :title="state.playing ? 'Pause' : 'Play the career, with sound'" @click="toggle">
-            <Icon :name="state.playing ? 'pause' : 'play'" :size="24" />
-          </button>
-          <a class="btn btn-accent" href="#/ask"><Icon name="mic" :size="17" /> Ask the Artist</a>
-          <a class="btn btn-outline hero-resume" :href="profile.links.resume" download><Icon name="download" :size="17" /> Résumé</a>
+          <a class="btn btn-accent" href="#/tour"><Icon name="play" :size="17" /> 30-second tour</a>
+          <a class="btn btn-outline" href="#/ask"><Icon name="mic" :size="17" /> Ask the Artist</a>
         </div>
         <div class="shipped rise" style="--d:260ms">
           <span>Shipped at</span>
@@ -196,7 +193,6 @@ h1 { font-size: clamp(48px, 7.4vw, 104px); font-weight: 800; letter-spacing: -0.
 .role { font-size: 18px; font-weight: 600; }
 .tagline { color: var(--muted); max-width: 56ch; margin-top: 8px; font-size: 15.5px; }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-.actions .play-fab { margin-right: 6px; }
 .shipped { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; margin-top: 22px; color: #a1a1aa; }
 .shipped > span { font-size: 13px; font-weight: 600; color: var(--muted); }
 .shipped a { display: inline-flex; padding: 4px 0; transition: color .2s, transform .2s var(--ease); }

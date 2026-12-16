@@ -7,6 +7,7 @@ import Icon from './Icon.vue'
 const { state } = usePlayer()
 const tabs = [
   { href: '#/', label: 'Home', on: v => v.name === 'home' },
+  { href: '#/tour', label: '30-second tour', on: v => v.name === 'tour' },
   { href: '#/ask', label: 'Ask the Artist', on: v => v.name === 'ask' },
   { href: '#/match', label: 'Match a job', on: v => v.name === 'match' },
   { href: '#/playlist', label: 'Hiring playlists', on: v => v.name === 'playlist' || v.name === 'playlists' },
